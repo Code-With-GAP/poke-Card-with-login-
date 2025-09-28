@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    *{
+        transition: all 0.6s ease;
+    }
+    body{
+        background: rgba(17, 17, 17, 0.952);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    a{
+        color: rgb(253, 246, 246);
+        font-size: 40px;
+        text-decoration: none;
+        text-transform: capitalize;
+    }
+
+    a:hover{
+        color: red;
+    }
+
+    .pokeeCard{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        border: none;
+        border-radius: 1.2rem;
+        background: rgba(48, 47, 47, 0.952);
+        width: 250px;
+        min-width: 150px;
+        min-height: 250px;
+        box-shadow: 10px 10px 10px 6px rgba(12, 12, 12, 0.9);
+
+    }
+
+    .pokeeCard:hover{
+        box-shadow: 0 0 5px 5px rgba(71, 223, 116, 0.952),
+                    0 0 5px 7px rgba(64, 224, 216, 0.952);
+    }
+
+    .result{
+        width: 80%;
+        flex-wrap: wrap;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 50px;
+        padding: 20px;
+    }
+
+    img{
+        width: 150px;
+    }
+
+    img:hover{
+        transform: scale(1.4);
+    }
+</style>
+<body>
+
+        <a href="index.html">Main🏠</a>
+
+        <a href="indexs.html">click, if you do not want to scroll</a>
+         <br>
+
+        
+    <div class="result">
+         <div class="loader">
+            <!-- <img src="https://i.pinimg.com/originals/5c/32/67/5c32670ac7a737973c25d203c74c3911.gif" alt="data loading...." width="100%"> -->
+         </div>
+    </div>
+
+    <a href="indexs.html">click, if you did not find what you were looking for</a>
+
+    
+
+    <script>
+        const result = document.querySelector(".result")
+        let currentPage = 1;
+        let limit = 200; 
+
+        async function allPokemon(page=1) {
+            currentPage=page;
+
+            const offSet  = (page-1) *limit
+            const url = `https://pokeapi.co/api/v2/pokemon?limit=${limit}&offset=${offSet}`
+
+            try {
+                const response = await fetch(url);
+
+                const data = await response.json();
+
+                const pokemonDetails = await Promise.all(
+                    data.results.map(p => fetch(p.url).then(res => res.json()))
+                ) 
+
+                result.innerHTML=pokemonDetails.map(pokemon=>{
+                    const types = pokemon.types.map(m=>m.type.name).join(", ")
+
+                    return`
+                        <div class="pokeeCard">
+                            <h1 style="color:yellow" font-size:40px;>${pokemon.name.toUpperCase()}</h1>
+
+                            <img  src="${pokemon.sprites.other["official-artwork"].front_default}" alt="${pokemon.name}"></img>
+
+                         <p style="color:aqua; font-size:30px;">${types}</p>
+                        </div>
+
+                        
+
+
+                    `;
+                }).join(" ");
+
+            } catch (error) {
+                console.error("Faild to load pokemon:", error);
+                result.innerHTML=`<p class="warning">Faild to load pokemon, please try again 🙏 </p>`
+                
+            }
+        }
+
+        allPokemon()
+    </script>
+</body>
+</html>

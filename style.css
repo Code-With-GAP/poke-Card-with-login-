@@ -1,0 +1,112 @@
+*{
+    transition: all 0.1s ease;
+}
+
+body{
+    background: #232325;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 20px;
+    padding: 10px;
+}
+
+
+.icon{
+    height: 40px;
+    width: 40px;
+    border-radius: 50%;
+    outline: none;
+    border: none;
+    font-size: 1.3rem;
+    text-align: center;
+}
+
+.icon:hover{
+    transform: scale(1.2);
+}
+
+
+
+.container{
+    width: 60%;
+    height: auto;
+    padding: 10px;
+    margin: 50px 50px;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    gap: 20px;
+    font-size: 30px;
+
+}
+
+#input-box{
+    height: 35px;
+    width: 90%;
+    max-width: 80%;
+    /* max-width: 700px; */
+    border: 1px solid wheat;
+    border-radius: 10px;
+    box-shadow: 3px 5px 8px rgb(14, 13, 13);
+    font-size: 1.2rem;
+    padding-left: 10px;
+    outline: none;
+}
+
+.check{
+    width: 90%;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    color: aliceblue;
+    text-transform: capitalize;
+}
+
+#check-box{
+    height: 25px;
+    width: 25px;
+}
+
+
+.bar{
+    width: 90%;
+    height: auto;
+    min-height: 70px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 10px;
+}
+
+.circle{
+    position: absolute;
+    height: 40px;
+    width: 110px;
+    font-size: 20px;
+    font-weight: 900;
+    /* border: 1px solid ; */
+    outline: none;
+    border-radius: 0.8rem;
+    background: rgba(250, 250, 248, 0.966);
+    box-shadow: inset 0 0 5px 5px white;
+}
+
+ 
+.result-box{
+    font-size: 35px;
+    font-weight: 900;
+    font-style: oblique;
+    color: rgb(179, 56, 56);
+    text-transform: capitalize;
+}
+
+.results{
+    color: rgb(212, 56, 56);
+    text-transform: uppercase;
+    font-weight: 800;
+    font-style: oblique;
+    text-transform: capitalize;
+}
+
